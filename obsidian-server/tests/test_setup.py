@@ -26,7 +26,7 @@ def _isolated_env(monkeypatch):
     """Ensure tests never read from the real .env or write to it."""
     monkeypatch.setenv("OBSIDIAN_API_KEY", "test-key")
     monkeypatch.setenv("OBSIDIAN_URL", "https://127.0.0.1:27124/")
-    monkeypatch.setenv("VAULT_FOLDER", "05-Daily-Notes")
+    monkeypatch.setenv("DAILY_NOTES_FOLDER", "05-Daily-Notes")
     monkeypatch.setenv("CALENDAR_FOLDER", "06-Calendar-Events")
     monkeypatch.setenv("PLANNING_ROOT", "")
 
