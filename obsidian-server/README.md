@@ -213,3 +213,4 @@ Your MOCs live in `10-Knowledge/MOCs/` and grow organically as your knowledge ba
 | `CALENDAR_FOLDER` | `06-Calendar-Events` | Path to calendar events folder |
 | `PLANNING_ROOT` | *(empty)* | Parent folder for numbered subfolders, if any |
 | `LOG_LEVEL` | `INFO` | Set to `DEBUG` for verbose output |
+| `DATASET_LOG_PATH` | `logs/tool_calls.jsonl` | JSONL log of every tool call (name, args, result, latency, success) |

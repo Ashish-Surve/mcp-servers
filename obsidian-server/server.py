@@ -9,9 +9,11 @@ from vault import VaultClient
 from notes import DailyNote
 from events import CalendarManager
 from goals import GoalsManager
+import telemetry
 
 # ── Bootstrap ────────────────────────────────────────────────────────────────
 
+telemetry.patch_fastmcp()  # must run before FastMCP(...) is constructed
 mcp = FastMCP("obsidian-daily-notes")
 vault = VaultClient()
 notes = DailyNote(vault)
