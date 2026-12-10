@@ -121,6 +121,9 @@ def update_priority(
     if err:
         return f"❌ {err}"
 
+    if not notes.exists(target):
+        notes.create(target)
+
     try:
         notes.patch_priority(target, slot, task, feeds, why, time_estimate, time_block, completed)
     except ValueError as exc:
@@ -140,6 +143,9 @@ def clear_priority(slot: int, date: str = "") -> str:
     err = validate_priority(slot)
     if err:
         return f"❌ {err}"
+
+    if not notes.exists(target):
+        notes.create(target)
 
     try:
         notes.clear_priority(target, slot)
@@ -187,6 +193,9 @@ def add_note(
     section = section_map.get(type)
     if not section:
         return "❌ type must be 'idea' or 'link'."
+
+    if not notes.exists(target):
+        notes.create(target)
 
     try:
         notes.add_quick_note(target, section, content)
@@ -236,6 +245,9 @@ def plan_tomorrow(
         return f"❌ {err}"
 
     resolved_tag = tag or "personal"
+
+    if not notes.exists(target):
+        notes.create(target)
 
     try:
         notes.fill_tomorrow_priority(target, slot, task, resolved_tag)
@@ -675,6 +687,8 @@ def inbox_process(
 
     elif destination == "daily":
         today = notes.today()
+        if not notes.exists(today):
+            notes.create(today)
         final_path = f"{DAILY_NOTES_FOLDER}/{today[:4]}/{today[5:7]}/{today}.md"
         vault_append(final_path, f"\n\n---\n{body}")
 
