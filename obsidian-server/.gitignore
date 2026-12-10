@@ -11,3 +11,4 @@ __pycache__/
 
 # Tool-call dataset logs — real personal note/task content, never commit
 logs/
+dataset/
