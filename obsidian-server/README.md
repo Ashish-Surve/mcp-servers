@@ -71,7 +71,7 @@ OBSIDIAN_API_KEY=paste-your-api-key-here
 The rest of the values have sensible defaults. Only change them if you have a reason to:
 
 - `OBSIDIAN_URL` — change the port if you modified it in the plugin settings
-- `VAULT_FOLDER`, `CALENDAR_FOLDER` — leave as-is unless you renamed those folders
+- `DAILY_NOTES_FOLDER`, `CALENDAR_FOLDER` — leave as-is unless you renamed those folders
 - `PLANNING_ROOT` — leave empty if your numbered folders are at the vault root; set it if they live inside a subfolder, e.g. `PLANNING_ROOT=Planning System`
 
 ---
@@ -209,7 +209,8 @@ Your MOCs live in `10-Knowledge/MOCs/` and grow organically as your knowledge ba
 | `OBSIDIAN_API_KEY` | *(required)* | From Local REST API plugin settings |
 | `OBSIDIAN_URL` | `https://127.0.0.1:27124/` | Change port if you modified it in plugin settings |
 | `VAULT_PATH` | *(prompted)* | Absolute path to your Obsidian vault root |
-| `VAULT_FOLDER` | `05-Daily-Notes` | Path to daily notes folder from vault root |
+| `DAILY_NOTES_FOLDER` | `05-Daily-Notes` | Path to daily notes folder from vault root |
 | `CALENDAR_FOLDER` | `06-Calendar-Events` | Path to calendar events folder |
 | `PLANNING_ROOT` | *(empty)* | Parent folder for numbered subfolders, if any |
 | `LOG_LEVEL` | `INFO` | Set to `DEBUG` for verbose output |
+| `DATASET_LOG_PATH` | `logs/tool_calls.jsonl` | JSONL log of every tool call (name, args, result, latency, success) |

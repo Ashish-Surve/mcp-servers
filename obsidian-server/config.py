@@ -31,6 +31,9 @@ KNOWLEDGE_FOLDER = os.getenv("KNOWLEDGE_FOLDER", "10-Knowledge")
 # Parent folder containing all numbered subfolders (02–07).
 # Leave empty if these folders are at the vault root.
 PLANNING_ROOT = os.getenv("PLANNING_ROOT", "")
+# Where every MCP tool call (name, arguments, result, latency, success) is
+# appended as JSONL — used to build a fine-tuning dataset later.
+DATASET_LOG_PATH = os.getenv("DATASET_LOG_PATH", "logs/tool_calls.jsonl")
 
 if not API_KEY:
     raise RuntimeError("OBSIDIAN_API_KEY is not set. Add it to your .env file.")
